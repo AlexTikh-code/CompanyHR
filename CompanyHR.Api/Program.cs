@@ -1,41 +1,26 @@
+using CompanyHR.Data;
+using Microsoft.Extensions.Options;
+using Microsoft.EntityFrameworkCore;
+// using CompanyHR.Api.Endpoints; // Group C: uncomment when Endpoints/ exists
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// One DbContext per HTTP request; log the SQL in Development
+builder.Services.AddDbContext<CompanyDbContext>(options =>
 {
-    app.MapOpenApi();
-}
+     options.UseSqlServer(builder.Configuration.GetConnectionString("CompanyDb"));
+     if (builder.Environment.IsDevelopment())
+        options.LogTo(Console.WriteLine, LogLevel.Information);
+     });
 
-app.UseHttpsRedirection();
+ var app = builder.Build();
 
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-};
+// Group B adds the sample-data block here (B5)
 
-app.MapGet("/weatherforecast", () =>
-{
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+app.MapGet("/health", () => "CompanyHR API is running");
+
+// Group C: uncomment as you add them
+// app.MapEmployeeEndpoints();
+// app.MapReportEndpoints();
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
