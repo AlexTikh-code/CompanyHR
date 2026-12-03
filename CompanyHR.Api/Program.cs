@@ -3,6 +3,8 @@ using Microsoft.Extensions.Options;
 using Microsoft.EntityFrameworkCore;
 // using CompanyHR.Api.Endpoints; // Group C: uncomment when Endpoints/ exists
 
+//start new branch
+
 var builder = WebApplication.CreateBuilder(args);
 
 // One DbContext per HTTP request; log the SQL in Development
@@ -12,6 +14,7 @@ var builder = WebApplication.CreateBuilder(args);
 //     if (builder.Environment.IsDevelopment())
 //        options.LogTo(Console.WriteLine, LogLevel.Information);
 //     });
+
 
  var app = builder.Build();
 
