@@ -6,12 +6,12 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 // One DbContext per HTTP request; log the SQL in Development
-builder.Services.AddDbContext<CompanyDbContext>(options =>
-{
-     options.UseSqlServer(builder.Configuration.GetConnectionString("CompanyDb"));
-     if (builder.Environment.IsDevelopment())
-        options.LogTo(Console.WriteLine, LogLevel.Information);
-     });
+//builder.Services.AddDbContext<CompanyDbContext>(options =>
+//{
+//     options.UseSqlServer(builder.Configuration.GetConnectionString("CompanyDb"));
+//     if (builder.Environment.IsDevelopment())
+//        options.LogTo(Console.WriteLine, LogLevel.Information);
+//     });
 
  var app = builder.Build();
 
