@@ -3,7 +3,7 @@ using CompanyHR.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.Identity.Client.NativeInterop;
-// using CompanyHR.Api.Endpoints; // Group C: uncomment when Endpoints/ exists
+using CompanyHR.Api.Endpoints; // Group C: uncomment when Endpoints/ exists
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -76,11 +76,10 @@ var app = builder.Build();
 
 app.MapGet("/health", () => "CompanyHR API is running");
 
-app.MapGet("/departments/count", async (CompanyDbContext db) => await
-db.Departments.CountAsync());
-
 // Group C: uncomment as you add them
-// app.MapEmployeeEndpoints();
-// app.MapReportEndpoints();
+app.MapEmployeeEndpoints();
+app.MapDepartmentEndpoints();
+app.MapReportEndpoints();
+app.MapProjectEndpoints();
 
 app.Run();
